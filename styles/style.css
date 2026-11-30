@@ -1,5 +1,351 @@
-/* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
+/* Подход mobile-first; базовая раскладка рассчитана на тёмную тему */
+
+/* --- 1. Базовые стили --- */
 
 .page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-family);
+  font-size: var(--font-size-text);
+  line-height: var(--line-height);
+  overflow-x: hidden; /* Скрываем горизонтальный перелив на узких экранах */
+}
+
+/* Акцентная подложка под заголовками и подзаголовками */
+.title-decor {
+  background-color: var(--decor-bg-color);
+  color: var(--decor-text-color);
+  padding: 2px 4px;
+}
+
+/* Контейнер для декоративных рамок-уголков */
+.decorated-zone {
+  position: relative;
+}
+
+/* Общие свойства верхнего и нижнего уголков */
+.decorated-zone::before,
+.decorated-zone::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 0 solid var(--corner-color);
+}
+
+/* Верхний правый уголок */
+.decorated-zone::before {
+  top: var(--page-padding);
+  right: var(--page-padding);
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+/* Нижний левый уголок */
+.decorated-zone::after {
+  bottom: var(--page-padding);
+  left: var(--page-padding);
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+/* Инлайн-ссылки в тексте карточек и блоков */
+.link {
+  text-decoration: none;
+  text-shadow: 2px 2px 0 var(--accent-color);
+}
+
+.link:hover {
+  border-bottom: 1px solid currentColor;
+}
+
+.link:focus-visible {
+  outline: none;
+  border: 1px solid currentColor; /* Видимая рамка при навигации с клавиатуры */
+}
+
+/* --- 2. Шапка --- */
+
+.header {
+  display: grid;
+  grid-template-rows: auto 1fr auto; /* Переключатель тем / главный заголовок / вводный текст */
+  height: 100vh;
+  min-height: var(--header-min-height);
+  background-image: var(--page-bg-image); /* Фоновое изображение задано только для шапки */
+  background-position: center bottom;
+  background-size: cover;
+  background-repeat: no-repeat;
+  padding: var(--page-padding);
+}
+
+/* Индикатор режима REC в правом верхнем углу */
+.header__rec {
+  position: absolute;
+  top: 16px;
+  right: 48px;
+  display: var(--rec-display);
+  font-size: 1rem;
+}
+
+/* Точка рядом с индикатором REC */
+.header__rec::after {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+}
+
+/* Список кнопок переключения темы */
+.header__theme-menu-list {
+  display: flex;
+  gap: var(--gap-small);
+}
+
+.header__theme-menu-button {
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  background: none;
+  cursor: pointer;
+  text-transform: lowercase;
+}
+
+/* Состояние наведения на кнопку темы */
+.header__theme-menu-button:hover {
+  border-color: var(--hover-border-color);
+}
+
+/* Состояние фокуса с клавиатуры на кнопке темы */
+.header__theme-menu-button:focus-visible {
+  outline: none;
+  border-bottom-color: currentColor;
+}
+
+/* Выбранная тема: подсвечиваем рамкой и блокируем повторный клик */
+.header__theme-menu-button_active {
+  border-color: currentColor;
+  pointer-events: none;
+}
+
+.header__subtitle {
+  font-weight: bold;
+}
+
+/* Крупный заголовок шапки с адаптивным кеглем */
+.header__title {
+  align-self: center;
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  line-height: 0.83;
+  font-weight: bold;
+  color: var(--title-color);
+  text-shadow: 4px 4px 0 var(--accent-color);
+}
+
+/* Блок описания в нижней части шапки */
+.header__text {
+  align-self: end;
+  margin-bottom: var(--gap-large);
+}
+
+/* --- 3. Основной контент --- */
+
+.content {
+  display: grid;
+  gap: var(--gap-large);
+  padding: var(--gap-large) var(--page-padding);
+}
+
+/* Базовая сетка текстовых и тематических секций */
+.section {
+  display: grid;
+  gap: var(--gap-medium);
+}
+
+.section__title {
+  font-size: var(--font-size-title);
+  color: var(--section-title-color);
+}
+
+/* Переопределяем цвет текста для заголовка галереи на плашке */
+.section__title.title-decor {
+  color: var(--decor-text-color);
+}
+
+/* Сетка карточек внутри секции */
+.section__cards {
+  display: grid;
+  gap: var(--gap-medium);
+}
+
+.section__subtitle {
+  font-size: var(--font-size-text);
+}
+
+/* Отдельная карточка с заголовком и текстом */
+.card {
+  display: grid;
+  align-content: start;
+  gap: var(--gap-small);
+}
+
+.card__title {
+  font-size: var(--font-size-text);
+  font-weight: bold;
+}
+
+/* Модификатор заголовка карточки с обычным начертанием */
+.card__title_regular {
+  font-weight: normal;
+}
+
+/* Вертикальный отступ между соседними абзацами внутри карточки */
+.card__text + .card__text {
+  margin-top: var(--gap-small);
+}
+
+/* --- 4. Галерея --- */
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr; /* На мобильных устройствах фото идут в одну колонку */
+  gap: var(--gap-medium);
+}
+
+.gallery__image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* --- 5. Подвал --- */
+
+.footer {
+  display: grid;
+  place-items: center; /* Центрируем заголовок по горизонтали и вертикали */
+  height: 100vh;
+  min-height: 400px;
+  padding: var(--page-padding);
+}
+
+.footer__title {
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  line-height: 0.83;
+  font-weight: bold;
+  color: var(--title-color);
+  text-shadow: 2px 2px 0 var(--accent-color); /* Более мягкая тень по сравнению с шапкой */
+}
+
+/* --- 6. Адаптивность --- */
+
+/* Выравниваем меню тем в вертикальный список справа на узких экранах */
+.header__theme-menu {
+  justify-self: end;
+  margin-top: 24px;
+}
+
+.header__theme-menu-list {
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* Планшетная версия (от 768px) */
+@media (min-width: 768px) {
+
+  .header__text {
+    justify-self: end;
+    max-width: 50%;
+  }
+
+  /* Двухколоночная сетка: заголовок слева, содержимое справа в пропорции 1:3 */
+  .section {
+    grid-template-columns: 1fr 3fr;
+  }
+
+  /* Для причин и галереи сохраняем одноколоночную внешнюю сетку */
+  .section_type_causes,
+  .section_type_gallery {
+    grid-template-columns: 1fr;
+  }
+
+  /* Мозаичная сетка галереи с заданными пропорциями строк и aspect-ratio */
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 82fr 99fr 135fr;
+    aspect-ratio: 1 / 1.05;
+  }
+
+  .gallery__image {
+    height: 100%;
+    object-fit: cover; /* Кадрируем изображение без искажения пропорций */
+  }
+
+  /* Позиционирование каждого изображения в мозаике галереи */
+  .gallery__image:nth-child(1) {
+    grid-column: 1 / 3;
+    grid-row: 1;
+  }
+
+  .gallery__image:nth-child(2) {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+
+  .gallery__image:nth-child(3) {
+    grid-column: 1;
+    grid-row: 2 / 4;
+  }
+
+  .gallery__image:nth-child(4) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .gallery__image:nth-child(5) {
+    grid-column: 2 / 4;
+    grid-row: 3;
+  }
+
+  /* Увеличиваем масштаб заголовков шапки и подвала на планшетах и выше */
+  .header__title,
+  .footer__title {
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+  }
+}
+
+/* Десктопная версия (от 1024px) */
+@media (min-width: 1024px) {
+
+  /* Переносим меню тем в горизонтальную строку по центру сверху */
+  .header__theme-menu {
+    justify-self: center;
+    margin-top: var(--page-padding);
+  }
+
+  .header__theme-menu-list {
+    flex-direction: row;
+  }
+
+  /* Фиксируем ширину левой колонки секций в 315px */
+  .section {
+    grid-template-columns: 315px 1fr;
+  }
+
+  /* Задаём фиксированную ширину текстового блока в шапке */
+  .header__text {
+    width: 491px;
+    max-width: none;
+    margin-bottom: var(--page-padding);
+  }
+
+  .section_type_causes,
+  .section_type_gallery {
+    grid-template-columns: 1fr;
+  }
+
+  /* Размещаем карточки причин в три равные колонки */
+  .section_type_causes .section__cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }

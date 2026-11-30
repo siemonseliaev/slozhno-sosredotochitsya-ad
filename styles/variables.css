@@ -1,4 +1,70 @@
-/*
-  Переменные для вашего проекта
-  и их переопределение под различные устройства
-*/
+/* Базовые токены (тёмная тема по умолчанию и общие переменные) */
+:root {
+  --bg-color: #000028; /* Основной фон страницы */
+  --text-color: #f1b2ce; /* Основной цвет текста */
+  --accent-color: #ff0070; /* Акцентный цвет (тени, индикатор REC, точки) */
+  --title-color: #db00ff; /* Цвет крупных заголовков шапки и подвала */
+  --corner-color: #ff0070; /* Цвет декоративных уголков .decorated-zone */
+  --section-title-color: #ff0070; /* Цвет заголовков секций */
+  --decor-bg-color: #ff0070; /* Цвет плашки .title-decor */
+  --decor-text-color: #000028; /* Цвет текста внутри плашки .title-decor */
+  --hover-border-color: rgba(255, 158, 230, 0.5); /* Полупрозрачная рамка при наведении на кнопку */
+  --header-min-height: 668px; /* Минимальная высота шапки на мобильных экранах */
+  --page-bg-image: url(../images/cover-image-dark.png); /* Фоновая картинка шапки для тёмной темы */
+  --rec-display: block; /* Показываем индикатор REC в тёмной теме */
+  --font-family: 'IBM Plex mono', monospace; /* Основной шрифт */
+  --font-size-text: 1.125rem; /* Базовый размер текста (18px при 16px root) */
+  --font-size-title: 1.125rem; /* Базовый размер заголовков секций */
+  --line-height: 1.3; /* Межстрочный интервал */
+  --gap-small: 8px; /* Малый отступ между элементами */
+  --gap-medium: 20px; /* Средний отступ между элементами и в сетках */
+  --gap-large: 40px; /* Большой отступ между основными блоками */
+  --page-padding: 10px; /* Внешние отступы страницы на мобильных экранах */
+}
+
+/* Адаптивные переменные для планшетов (от 768px) */
+@media (min-width: 768px) {
+  :root {
+    --page-padding: 20px; /* Увеличиваем отступы по краям экрана */
+    --header-min-height: 1024px; /* Минимальная высота шапки на планшете */
+  }
+}
+
+/* Адаптивные переменные для десктопов (от 1024px) */
+@media (min-width: 1024px) {
+  :root {
+    --header-min-height: 768px; /* Минимальная высота шапки на десктопе */
+  }
+}
+
+/* Переопределение переменных при явном выборе светлой темы */
+:root.theme-light {
+  --bg-color: #fff1f7;
+  --text-color: #1a1a1a;
+  --accent-color: #ff8dcb;
+  --title-color: #ffc2e2;
+  --corner-color: #1a1a1a;
+  --section-title-color: #1a1a1a;
+  --decor-bg-color: #ff8dcb;
+  --decor-text-color: #1a1a1a;
+  --hover-border-color: rgba(26, 26, 26, 0.5);
+  --page-bg-image: url(../images/cover-image-light.png); /* Светлый вариант фонового изображения */
+  --rec-display: none; /* Скрываем индикатор REC в светлой теме */
+}
+
+/* Автоматическое переключение на светлую тему по системным настройкам ОС */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-color: #fff1f7;
+    --text-color: #1a1a1a;
+    --accent-color: #ff8dcb;
+    --title-color: #ffc2e2;
+    --corner-color: #1a1a1a;
+    --section-title-color: #1a1a1a;
+    --decor-bg-color: #ff8dcb;
+    --decor-text-color: #1a1a1a;
+    --hover-border-color: rgba(26, 26, 26, 0.5);
+    --page-bg-image: url(../images/cover-image-light.png); /* Светлый вариант фонового изображения */
+    --rec-display: none; /* Скрываем индикатор REC при системной светлой теме */
+  }
+}
